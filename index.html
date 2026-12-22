@@ -9,23 +9,6 @@
 <meta property="og:description" content="Musty Studios makes polished mobile games. Home of Bandit Dash, a rooftop racing adventure.">
 <meta property="og:type" content="website">
 <link rel="icon" href="bandit-icon.png">
-<link rel="stylesheet" href="style.css">
-<style>
-/* Header redesign (overrides style.css) */
-header{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;flex-wrap:nowrap;padding:10px 20px;background:#05050d;border-bottom:1px solid #1c1c28}
-header .brand img{height:36px;width:auto;display:block}
-header nav{display:flex;gap:28px}
-header nav a{color:#8a8fa3;text-decoration:none;font-size:15px;letter-spacing:.5px;transition:color .2s}
-header nav a:hover,header nav a.on{color:#fff}
-.menu-btn{display:none;background:none;border:0;color:#fff;font-size:26px;cursor:pointer}
-@media(max-width:640px){
-  .menu-btn{display:block}
-  header nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:#0a0a14;border-bottom:1px solid #1c1c28}
-  header nav.open{display:flex}
-  header nav a{padding:16px 20px;border-top:1px solid #1c1c28;font-size:16px}
-}
-.hero img{width:min(440px,80vw);height:auto}
-</style>
 <link rel="canonical" href="https://mustystudios.dev/">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="theme-color" content="#05050d">
@@ -37,48 +20,168 @@ header nav a:hover,header nav a.on{color:#fff}
 <meta name="twitter:title" content="Musty Studios | Small Studio. Limitless Worlds.">
 <meta name="twitter:description" content="Musty Studios makes polished mobile games. Home of Bandit Dash, a rooftop racing adventure.">
 <meta name="twitter:image" content="https://mustystudios.dev/og-image.png">
-<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mustystudios.dev/#org","name":"Musty Studios","url":"https://mustystudios.dev/","logo":"https://mustystudios.dev/logo-512.png","sameAs":["https://www.youtube.com/@musty.studios","https://www.instagram.com/musty.studios"],"slogan":"Small Studio. Limitless Worlds.","foundingLocation":"Nigeria","description":"Musty Studios is a small independent game studio making polished mobile games."},{"@type":"WebSite","name":"Musty Studios","url":"https://mustystudios.dev/","publisher":{"@id":"https://mustystudios.dev/#org"}}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://mustystudios.dev/#org","name":"Musty Studios","url":"https://mustystudios.dev/","logo":"https://mustystudios.dev/logo-512.png","sameAs":["https://www.youtube.com/@musty.studios","https://www.instagram.com/musty.studios"],"slogan":"Small Studio. Limitless Worlds.","description":"Musty Studios is a small independent game studio making polished mobile games."},{"@type":"WebSite","name":"Musty Studios","url":"https://mustystudios.dev/","publisher":{"@id":"https://mustystudios.dev/#org"}}]}</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap">
+<style>
+:root{--bg:#05050d;--bg2:linear-gradient(160deg,rgba(75,60,210,.24),rgba(18,18,48,.55));--tx:#f2f3f7;--mut:#9a9fb8;--line:rgba(125,125,240,.28);--btn:linear-gradient(120deg,#ff5a1f,#ffa23a);--btnTx:#fff;--ac:#ff8a3d;--wa:#25d366;--r:22px;--font:"Playfair Display",Georgia,"Times New Roman",serif;--hw:700;--ls:-.015em;--hero:radial-gradient(55% 45% at 15% 0,rgba(88,64,235,.55) 0,transparent 70%),radial-gradient(45% 40% at 95% 10%,rgba(30,120,255,.42) 0,transparent 70%),radial-gradient(45% 30% at 50% 100%,rgba(255,106,26,.16) 0,transparent 70%)}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.6;transition:background .3s,color .3s}
+h1,h2{font-family:var(--font);letter-spacing:var(--ls);line-height:1.08}
+h3{letter-spacing:-.01em;line-height:1.2}
+a{color:inherit}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;text-decoration:none;font-weight:800;letter-spacing:.12em;font-size:14px}
+.brand img{height:34px;width:auto;display:block}
+nav{display:flex;gap:26px}
+nav a{color:var(--mut);text-decoration:none;font-size:15px}
+nav a.on,nav a:hover{color:var(--tx)}
+.menu-btn{display:none;background:none;border:0;color:var(--tx);font-size:26px;cursor:pointer}
+@media(max-width:640px){.menu-btn{display:block}nav{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}nav.open{display:flex}nav a{padding:16px 20px;border-top:1px solid var(--line);font-size:16px}}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+.hero{position:relative;overflow:hidden;background:var(--hero);padding:104px 0 84px;text-align:center}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(125,125,240,.11) 1px,transparent 1px),linear-gradient(90deg,rgba(125,125,240,.11) 1px,transparent 1px);background-size:46px 46px;-webkit-mask-image:radial-gradient(70% 75% at 50% 40%,#000 15%,transparent 78%);mask-image:radial-gradient(70% 75% at 50% 40%,#000 15%,transparent 78%)}
+.hero .wrap{position:relative}
+.pill{display:inline-block;border:1px solid var(--line);color:var(--mut);padding:6px 14px;border-radius:99px;font-size:13px;margin-bottom:22px}
+h1{font-size:clamp(44px,12.5vw,88px);font-weight:700;max-width:900px;margin:0 auto 24px}
+h1 .w{background:linear-gradient(180deg,#fff 30%,#c3c0ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+h1 em{font-style:italic;background:linear-gradient(110deg,#ff5a1f,#ffb347);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+.rule{width:72px;height:2px;margin:0 auto 26px;background:linear-gradient(90deg,#ff5a1f,#6c5cff)}
+.disc{display:flex;justify-content:center;align-items:center;flex-wrap:wrap;gap:14px;margin:0 auto 16px;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:#dcdaff;font-weight:600}
+.disc i{width:5px;height:5px;transform:rotate(45deg);background:var(--ac);display:block}
+.sub{font-weight:300;color:var(--mut);max-width:580px;margin:0 auto 30px;font-size:clamp(16px,2.6vw,19px)}
+.btns .btn{width:260px;justify-content:center}
+@media(max-width:560px){.btns{flex-direction:column;align-items:center}.btns .btn{width:min(100%,300px)}}
+.btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{box-shadow:0 0 34px rgba(255,106,26,.35);display:inline-flex;align-items:center;gap:8px;padding:14px 26px;border-radius:99px;font-weight:700;font-size:16px;text-decoration:none;border:0;cursor:pointer;background:var(--btn);color:var(--btnTx);font-family:inherit}
+.btn.wa{box-shadow:0 0 30px rgba(37,211,102,.3);background:var(--wa);color:#04210f}
+.btn.ghost{box-shadow:none;background:transparent;color:var(--tx);border:1px solid var(--line)}
+.chips{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:34px;color:var(--mut);font-size:14px}
+.chips span::before{content:"\2713\00a0";color:var(--ac)}
+section{padding:60px 0}
+h2{font-size:clamp(26px,5vw,38px);font-weight:var(--hw);margin-bottom:10px}
+.lead{color:var(--mut);margin-bottom:34px;max-width:560px}
+.grid{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(270px,1fr))}
+.card{box-shadow:0 0 50px rgba(90,70,230,.18);background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:26px;backdrop-filter:blur(10px)}
+.card svg{width:34px;height:34px;stroke:var(--ac);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;margin-bottom:16px}
+.card h3{font-size:20px;margin-bottom:8px;font-weight:700}
+.card p{color:var(--mut);font-size:15px}
+.steps{counter-reset:s}
+.steps .card::before{font-variant-numeric:lining-nums;counter-increment:s;content:"0" counter(s);display:block;font-family:var(--font);font-size:34px;font-weight:800;color:var(--ac);margin-bottom:10px;opacity:.9}
+.contact{display:grid;gap:28px;grid-template-columns:1fr}
+@media(min-width:820px){.contact{grid-template-columns:1fr 1.2fr}}
+form{background:var(--bg2);border:1px solid var(--line);border-radius:var(--r);padding:24px;display:grid;gap:14px}
+label{font-size:13px;color:var(--mut);display:grid;gap:6px}
+input,select,textarea{width:100%;background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:13px 14px;font:inherit;font-size:16px}
+select option{color:#111}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--ac);outline-offset:1px}
+textarea{min-height:120px;resize:vertical}
+.note{font-size:13px;color:var(--mut)}
+.fab{position:fixed;right:16px;bottom:16px;z-index:40;display:flex;align-items:center;gap:8px;background:var(--wa);color:#04210f;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:99px;box-shadow:0 8px 30px rgba(37,211,102,.45),0 0 0 1px rgba(255,255,255,.18)}
+.fab svg{width:22px;height:22px;fill:none;stroke:#04210f;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ok{display:none;background:var(--bg2);border:1px solid var(--ac);border-radius:12px;padding:14px;margin-bottom:14px}
+.ok.show{display:block}
+.side p{color:var(--mut);margin-bottom:18px}
+.side .btn{margin:0 10px 10px 0}
+footer{border-top:1px solid var(--line);padding:30px 20px 40px;text-align:center;color:var(--mut);font-size:14px}
+footer a{margin:0 10px;text-decoration:none}
+footer a:hover{color:var(--tx)}
+
+.biglogo{width:min(520px,84vw);height:auto;display:block;margin:0 auto 18px}
+.tagline{font-size:12px;letter-spacing:.42em;text-transform:uppercase;color:#c9c8ee;margin-bottom:34px;padding-left:.42em}
+.home h1{font-size:clamp(32px,8.4vw,60px);margin-bottom:20px}
+.hero.home{padding:84px 0 76px}
+.paths{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.path{display:block;text-decoration:none;padding:34px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);box-shadow:0 0 60px rgba(90,70,230,.2);transition:transform .25s,border-color .25s}
+.path:hover{transform:translateY(-4px);border-color:var(--ac)}
+.path svg{width:40px;height:40px;stroke:var(--ac);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;margin-bottom:18px}
+.path h3{font-family:var(--font);font-size:30px;margin-bottom:10px}
+.path p{color:var(--mut);margin-bottom:18px}
+.path b{color:var(--ac);font-size:15px}
+.feature{display:grid;gap:26px;align-items:center;padding:30px;border-radius:var(--r);background:var(--bg2);border:1px solid var(--line);box-shadow:0 0 70px rgba(90,70,230,.22)}
+@media(min-width:760px){.feature{grid-template-columns:auto 1fr;padding:38px;gap:38px}}
+.feature img{width:150px;height:150px;border-radius:32px;object-fit:cover;box-shadow:0 0 50px rgba(255,106,26,.28)}
+.feature h3{font-family:var(--font);font-size:34px;margin-bottom:8px}
+.feature p{color:var(--mut);margin-bottom:18px;max-width:520px}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tags span{border:1px solid var(--line);border-radius:99px;padding:5px 12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d5d3ff}
+.tags .live{border-color:var(--ac);color:var(--ac)}
+.about{display:grid;gap:22px}
+@media(min-width:820px){.about{grid-template-columns:1fr 1.1fr;gap:56px;align-items:start}}
+.about p{color:var(--mut);font-size:17px;margin-bottom:16px}
+.cta{text-align:center;padding:54px 24px;border-radius:28px;border:1px solid var(--line);background:radial-gradient(60% 90% at 20% 0,rgba(88,64,235,.4),transparent 70%),radial-gradient(50% 90% at 90% 100%,rgba(255,106,26,.22),transparent 70%),var(--bg2)}
+.cta h2{margin-bottom:12px}
+.cta p{color:var(--mut);margin:0 auto 26px;max-width:480px}
+.gcard{display:block;text-decoration:none}.gcard img{width:72px;height:72px;border-radius:18px;margin-bottom:16px;display:block}.soon{border-style:dashed}
+</style>
 </head>
 <body>
 <header>
-  <a class="brand" href="index.html"><img src="musty-studios-logo.svg" alt="Musty Studios logo"></a>
-  <button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
-  <nav><a href="index.html" class="on">Home</a><a href="services.html">Services</a><a href="games.html">Games</a><a href="contact.html">Contact</a></nav>
+<a class="brand" href="index.html"><img src="musty-studios-logo.svg" alt="Musty Studios" onerror="this.replaceWith('MUSTY STUDIOS')"></a>
+<button class="menu-btn" aria-label="Menu" aria-expanded="false">&#9776;</button>
+<nav><a href="index.html" class="on">Home</a><a href="games.html">Games</a><a href="services.html">Services</a><a href="contact.html">Contact</a></nav>
 </header>
 
-<main>
-<section class="hero">
-  <img src="musty-studios-logo.svg" alt="Musty Studios">
-  <div class="tag">Small Studio. Limitless Worlds.</div>
-</section>
+<div class="hero home"><div class="wrap">
+<img class="biglogo" src="musty-studios-logo.svg" alt="Musty Studios">
+<div class="tagline">Small Studio. Limitless Worlds.</div>
+<h1><span class="w">Mobile games with worlds</span> <em>worth returning to.</em></h1>
+<div class="rule"></div>
+<p class="sub">Musty Studios is an independent game studio. Our games are easy to pick up, fun to master and built to run smoothly on your phone.</p>
+<div class="btns"><a class="btn" href="bandit-dash.html">See Bandit Dash</a><a class="btn ghost" href="https://www.youtube.com/@musty.studios" target="_blank" rel="noopener me">Watch on YouTube</a></div>
+</div></div>
 
+<section><div class="wrap">
+<h2>Featured game</h2>
+<p class="lead">Our next release is almost here.</p>
+<div class="feature">
+<img src="bandit-icon.png" alt="Bandit Dash icon">
+<div><h3>Bandit Dash</h3>
+<div class="tags"><span class="live">Coming soon to Google Play</span><span>Racing</span><span>5 worlds</span></div>
+<p>Race rival raccoons across five worlds in a fast rooftop dash. Easy to pick up, hard to put down.</p>
+<a class="btn" href="bandit-dash.html">See the game</a></div>
+</div></div></section>
+
+<section><div class="wrap">
 <h2>Our games</h2>
-<div class="cards">
-  <div class="card">
-    <img class="icon" src="bandit-icon.png" alt="Bandit Dash icon">
-    <h3 style="margin-top:0">Bandit Dash</h3>
-    <p class="muted">Race rival raccoons across five worlds. Coming soon to Google Play.</p>
-    <a class="btn" href="bandit-dash.html">See the game</a>
-  </div>
-</div>
+<p class="lead">Every game is designed, built and published by us.</p>
+<div class="grid">
+<a class="card gcard" href="bandit-dash.html"><img src="bandit-icon.png" alt="Bandit Dash"><h3>Bandit Dash</h3><p>Rooftop racing across five worlds. Coming soon to Google Play.</p></a>
+<div class="card gcard soon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg><h3>More worlds on the way</h3><p>New games are in development. Follow us to see them first.</p></div>
+</div></div></section>
 
-<h2>About us</h2>
-<p>Musty Studios is a small independent studio from Nigeria. We build games that are easy to pick up, fun to master and kind to your phone. Everything in our games is made by us.</p>
+<section><div class="wrap">
+<h2>What we care about</h2>
+<p class="lead">The standards behind every game we release.</p>
+<div class="grid">
+<div class="card"><svg viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg><h3>Smooth on your phone</h3><p>Games that run well on everyday devices, with quick loading and steady frame rates.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5zM3 13l9 5 9-5"/></svg><h3>Easy to learn, hard to master</h3><p>Simple controls you understand in seconds, with depth that keeps you playing.</p></div>
+<div class="card"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg><h3>Clear and open</h3><p>Every game has a plain-language privacy policy and terms, and you can always reach us.</p></div>
+</div></div></section>
 
-<h2>Get in touch</h2>
-<p>Questions, feedback or business enquiries? <a href="contact.html">Contact us</a>.</p>
-</main>
+<section><div class="wrap"><div class="cta">
+<h2>Follow the studio</h2>
+<p>Gameplay clips, updates and launch news from Musty Studios.</p>
+<div class="btns"><a class="btn" href="https://www.youtube.com/@musty.studios" target="_blank" rel="noopener me">YouTube</a><a class="btn ghost" href="https://www.instagram.com/musty.studios" target="_blank" rel="noopener me">Instagram</a></div>
+</div></div></section>
+
+<section><div class="wrap" style="text-align:center">
+<h2>Questions or feedback?</h2>
+<p class="lead" style="margin:0 auto 24px">Player support, bug reports or business enquiries. Get in touch.</p>
+<div class="btns"><a class="btn ghost" href="contact.html">Contact us</a></div>
+</div></section>
 
 <footer>
-  <a href="services.html">Services</a><a href="privacy.html">Privacy Policy</a>
-  <a href="terms.html">Terms of Service</a>
-  <a href="contact.html">Contact</a>
-  <a href="https://www.youtube.com/@musty.studios" target="_blank" rel="noopener me">YouTube</a><a href="https://www.instagram.com/musty.studios" target="_blank" rel="noopener me">Instagram</a><div style="margin-top:8px">&copy; 2026 Musty Studios. All rights reserved.</div>
+<a href="index.html">Home</a><a href="games.html">Games</a><a href="services.html">Services</a><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Service</a><a href="contact.html">Contact</a><br><br>
+<a href="https://www.youtube.com/@musty.studios" target="_blank" rel="noopener me">YouTube</a><a href="https://www.instagram.com/musty.studios" target="_blank" rel="noopener me">Instagram</a>
+<div style="margin-top:12px">&copy; 2026 Musty Studios. All rights reserved.</div>
 </footer>
 
 <script>
-const b=document.querySelector('.menu-btn'),n=document.querySelector('header nav');
-b.onclick=()=>{const o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.innerHTML=o?'&#10005;':'&#9776;'};
+var b=document.querySelector('.menu-btn'),n=document.querySelector('header nav');
+b.onclick=function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.innerHTML=o?'&#10005;':'&#9776;'};
+n.onclick=function(e){if(e.target.tagName=='A')n.classList.remove('open')};
 </script>
 </body>
 </html>
