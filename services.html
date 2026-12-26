@@ -130,11 +130,11 @@ footer a:hover{color:var(--tx)}
 </div>
 <div>
 <div class="ok" id="ok">Thanks, your message was sent. We'll reply soon.</div>
-<form id="f" action="https://formsubmit.co/mustythecreator@gmail.com" method="POST">
-<input type="hidden" name="_subject" value="New enquiry from Musty Studios website">
-<input type="hidden" name="_next" value="https://mustystudios.dev/services.html?sent=1#contact">
-<input type="hidden" name="_captcha" value="false">
-<input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+<form id="f" action="https://api.web3forms.com/submit" method="POST">
+<input type="hidden" name="access_key" value="a1d41df4-0096-41a2-a12b-e7b820373975">
+<input type="hidden" name="subject" value="New enquiry from the Musty Studios website">
+<input type="hidden" name="from_name" value="Musty Studios Website">
+<input type="checkbox" name="botcheck" style="display:none" tabindex="-1" autocomplete="off">
 <label>Your name<input name="name" required autocomplete="name"></label>
 <label>Email<input type="email" name="email" autocomplete="email" placeholder="you@example.com"></label>
 <label>WhatsApp number<input type="tel" name="phone" autocomplete="tel" placeholder="+234 ..."></label>
@@ -162,7 +162,17 @@ var msg=encodeURIComponent("Hi Musty Studios, I'd like to discuss a project.");
 var b=document.querySelector('.menu-btn'),n=document.querySelector('header nav');
 b.onclick=function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o);b.innerHTML=o?'&#10005;':'&#9776;'};
 n.onclick=function(e){if(e.target.tagName=='A')n.classList.remove('open')};
-document.querySelectorAll('document.getElementById('f').onsubmit=function(e){var m=this.email.value.trim(),p=this.phone.value.trim();if(!m&&!p){e.preventDefault();var n=document.getElementById('note');n.style.color='#ff8a3d';n.textContent='Please add an email or a WhatsApp number.';this.email.focus()}};
+var f=document.getElementById('f'),ok=document.getElementById('ok'),note=document.getElementById('note'),sb=f.querySelector('button[type=submit]');
+f.onsubmit=function(e){e.preventDefault();var m=f.email.value.trim(),p=f.phone.value.trim();
+if(!m&&!p){note.style.color='#ff8a3d';note.textContent='Please add an email or a WhatsApp number.';f.email.focus();return}
+note.style.color='';sb.disabled=true;sb.textContent='Sending...';ok.classList.remove('show');
+var d={};new FormData(f).forEach(function(v,k){d[k]=v});
+var ctrl=new AbortController(),t=setTimeout(function(){ctrl.abort()},20000);
+fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(d),signal:ctrl.signal})
+.then(function(r){return r.json()})
+.then(function(j){clearTimeout(t);if(j.success){f.reset();ok.textContent='Thanks, your message was sent. We will reply soon.';ok.classList.add('show')}else{throw 0}})
+.catch(function(){ok.textContent='Sorry, that did not send. Please message us on WhatsApp instead.';ok.classList.add('show')})
+.then(function(){sb.disabled=false;sb.textContent='Send enquiry'})};
 if(location.search.indexOf('sent=1')>-1)document.getElementById('ok').classList.add('show');
 </script>
 </body>
